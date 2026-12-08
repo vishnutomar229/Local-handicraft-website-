@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Local Handicraft Showcase - categories, artisans, gallery, enquiry and quiz.">
+<title>Local Handicraft Showcase Website</title>
+<style>
+/* Local Handicraft Showcase - external stylesheet */
+:root{--bg:#fdf8f1;--text:#2b2118;--card:#fff;--primary:#b5532a;--primary-d:#8c3d1d;--accent:#e9b44c;--muted:#6f6254;--border:#e6d9c8;--ok:#2e7d32;--bad:#c62828}
+body.dark{--bg:#1c1713;--text:#f2e8da;--card:#2a231d;--primary:#e0875a;--primary-d:#c46f45;--muted:#bfae98;--border:#40362c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s}
+a{color:var(--primary)}
+.container{width:min(1100px,92%);margin:0 auto;padding:1.5rem 0}
+.narrow{width:min(720px,92%)}
+.sr{position:absolute;left:-9999px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:10px;top:10px;background:#fff;padding:.5rem;z-index:99}
+h1,h2,h3{line-height:1.25;margin-bottom:.6rem}
+h1{font-size:2.1rem}p{margin-bottom:.8rem}ul,ol{margin:0 0 1rem 1.2rem}
+/* header + nav (Flexbox) */
+.site-header{background:var(--primary);position:sticky;top:0;z-index:50;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}.logo span{color:var(--accent)}
+nav ul{display:flex;gap:.3rem;list-style:none;margin:0}
+nav a{color:#fff;text-decoration:none;padding:.45rem .8rem;border-radius:6px;display:block}
+nav a:hover,nav a.active{background:rgba(255,255,255,.22)}
+.icon-btn{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer}
+.menu-btn{display:none}
+/* buttons */
+.btn{display:inline-block;background:var(--primary);color:#fff;border:2px solid var(--primary);padding:.6rem 1.2rem;border-radius:8px;text-decoration:none;cursor:pointer;font-size:1rem;transition:.2s}
+.btn:hover{background:var(--primary-d);border-color:var(--primary-d)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-outline{background:transparent;color:var(--primary)}.btn-outline:hover{color:#fff}
+.hero .btn-outline{color:#fff;border-color:#fff}
+.btn-row{display:flex;gap:.8rem;flex-wrap:wrap}
+/* hero */
+.hero{background:linear-gradient(135deg,#7a3416,#c8672f 60%,#e9b44c);color:#fff}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding:3.5rem 0}
+.hero-inner>div{flex:1 1 360px}.hero h1{font-size:2.6rem}
+.fact-box{flex:1 1 280px;background:rgba(255,255,255,.15);padding:1.3rem;border-radius:14px;backdrop-filter:blur(4px)}
+.section-title{text-align:center;margin:1rem 0}
+/* stats, cards, grids */
+.stats{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.stat{flex:1 1 200px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center}
+.stat strong{display:block;font-size:2.2rem;color:var(--primary)}
+.cards{display:flex;flex-wrap:wrap;gap:1rem;list-style:none;margin:0}
+.cards .card{flex:1 1 220px}
+.grid{display:flex;flex-wrap:wrap;gap:1.2rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.grid>.card{flex:1 1 250px;max-width:340px}
+.emoji{font-size:2.4rem;display:block;margin-bottom:.4rem}
+.two-col{display:flex;gap:2rem;flex-wrap:wrap}.two-col>article{flex:1 1 300px}
+/* tables */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+caption{text-align:left;font-weight:600;padding:.5rem 0}
+th,td{padding:.7rem;border:1px solid var(--border);text-align:left}
+thead{background:var(--primary);color:#fff}tbody tr:nth-child(even){background:rgba(181,83,42,.07)}tfoot td{font-weight:600}
+/* forms */
+.search-bar{display:flex;gap:1rem;align-items:center;margin:1rem 0;flex-wrap:wrap}
+input,select,textarea{width:100%;padding:.6rem;border:2px solid var(--border);border-radius:8px;font:inherit;background:var(--card);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary)}
+input[type=radio],input[type=checkbox]{width:auto;margin-right:.4rem}
+.search-bar input{flex:1 1 260px}
+fieldset{border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1.2rem}
+legend{padding:0 .5rem;font-weight:700;color:var(--primary)}
+.field{margin-bottom:1rem}label,.label{display:block;font-weight:600;margin-bottom:.25rem}
+label.inline{display:inline-block;font-weight:400;margin-right:1rem}
+.err{color:var(--bad);display:block;min-height:1em}
+.invalid{border-color:var(--bad)!important}.valid{border-color:var(--ok)!important}
+.toolbar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:1rem 0}.toolbar select{width:auto}.toolbar label{margin:0}
+.notice{background:var(--card);border-left:5px solid var(--accent);padding:.8rem 1rem;border-radius:6px;margin:1rem 0}
+.notice.success{border-color:var(--ok)}.notice.error{border-color:var(--bad)}
+/* gallery */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.chip{background:var(--card);color:var(--text);border:2px solid var(--border);padding:.35rem .9rem;border-radius:999px;cursor:pointer}
+.chip.active,.chip:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.prod-art{height:150px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:4rem;margin-bottom:.8rem}
+.prod-art.big{height:200px;font-size:6rem}
+.product{cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:100;padding:1rem}
+.modal[hidden]{display:none}
+.modal-box{background:var(--card);border-radius:14px;padding:1.5rem;max-width:420px;width:100%;position:relative}
+.close{position:absolute;top:10px;right:10px;background:var(--primary)}
+/* quiz */
+.quiz-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+.progress{height:10px;background:var(--border);border-radius:6px;overflow:hidden;margin-bottom:1rem}
+#bar{height:100%;width:0;background:var(--primary);transition:width .3s}
+.options{list-style:none;margin:1rem 0}
+.options li{border:2px solid var(--border);border-radius:8px;padding:.7rem 1rem;margin-bottom:.6rem;cursor:pointer;transition:.2s}
+.options li:hover{border-color:var(--primary)}.options li.correct{background:#c8e6c9;border-color:var(--ok);color:#1b5e20}
+.options li.wrong{background:#ffcdd2;border-color:var(--bad);color:#b71c1c}.options li.locked{pointer-events:none}
+.big-score{font-size:2.4rem;font-weight:700;color:var(--primary)}
+/* footer */
+.site-footer{background:#2b2118;color:#eadfce;margin-top:2rem}
+.footer-inner{display:flex;gap:2rem;flex-wrap:wrap}.footer-inner section{flex:1 1 220px}
+.site-footer a{color:var(--accent)}.site-footer ul{list-style:none;margin:0}
+.copy{text-align:center;padding:1rem;border-top:1px solid #4a3d30;margin:0}
+.top-btn{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--primary);color:#fff;font-size:1.3rem;cursor:pointer;z-index:60}
+.top-btn[hidden]{display:none}
+/* responsive */
+@media(max-width:760px){
+ .menu-btn{display:block}
+ nav{display:none;width:100%;order:5}nav.open{display:block}
+ .header-inner{flex-wrap:wrap}nav ul{flex-direction:column}
+ h1,.hero h1{font-size:1.8rem}
+}
+
+.page{display:none}.page.active{display:block}
+
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home">🏺 Handicraft<span>Showcase</span></a>
+      <button id="menuBtn" class="icon-btn menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home" data-page="home">Home</a></li>
+          <li><a href="#categories" data-page="categories">Categories</a></li>
+          <li><a href="#artisans" data-page="artisans">Artisans</a></li>
+          <li><a href="#gallery" data-page="gallery">Gallery</a></li>
+          <li><a href="#enquiry" data-page="enquiry">Enquiry</a></li>
+          <li><a href="#quiz" data-page="quiz">Quiz</a></li>
+        </ul>
+      </nav>
+      <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main id="main">
+
+<section class="page" id="page-home">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Handmade Heritage of Chhattisgarh</h1>
+          <p>Discover timeless crafts, meet the artisans behind them and bring home a piece of living tradition.</p>
+          <p class="btn-row">
+            <a class="btn" href="#gallery">View Gallery</a>
+            <a class="btn btn-outline" href="#quiz">Take the Craft Quiz</a>
+          </p>
+        </div>
+        <aside class="fact-box" aria-live="polite">
+          <h2>Craft Fact</h2>
+          <p id="factText">Click the button to learn something about local crafts!</p>
+          <button id="factBtn" class="btn">New Fact</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">Our Impact</h2>
+      <div class="stats">
+        <div class="stat"><strong data-count="8">0</strong><span>Craft Categories</span></div>
+        <div class="stat"><strong data-count="6">0</strong><span>Featured Artisans</span></div>
+        <div class="stat"><strong data-count="12">0</strong><span>Products Showcased</span></div>
+        <div class="stat"><strong data-count="300">0</strong><span>Years of Tradition</span></div>
+      </div>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">Featured Categories</h2>
+      <ul class="cards">
+        <li class="card feature"><span class="emoji" aria-hidden="true">🔔</span><h3>Dhokra Metal Casting</h3><p>Lost-wax brass casting of figurines, lamps and tribal motifs.</p><a href="#categories">Explore</a></li>
+        <li class="card feature"><span class="emoji" aria-hidden="true">⚒️</span><h3>Wrought Iron Craft</h3><p>Hand-forged iron animals, lamps and wall art by Bastar blacksmiths.</p><a href="#categories">Explore</a></li>
+        <li class="card feature"><span class="emoji" aria-hidden="true">🧵</span><h3>Kosa Silk Weaving</h3><p>Naturally lustrous tussar silk sarees and fabrics.</p><a href="#categories">Explore</a></li>
+        <li class="card feature"><span class="emoji" aria-hidden="true">🎋</span><h3>Bamboo Craft</h3><p>Baskets, furniture and decor woven from local bamboo.</p><a href="#categories">Explore</a></li>
+      </ul>
+    </section>
+
+    <section class="container two-col">
+      <article>
+        <h2>About the Project</h2>
+        <p>This website promotes local artisans by presenting their work online. Browse categories, read artisan profiles, explore the product gallery, send an enquiry and test your knowledge with our quiz.</p>
+      </article>
+      <article>
+        <h2>How to Explore</h2>
+        <ol>
+          <li>Pick a craft in <a href="#categories">Categories</a>.</li>
+          <li>Meet makers on the <a href="#artisans">Artisans</a> page.</li>
+          <li>Preview products in the <a href="#gallery">Gallery</a>.</li>
+          <li>Submit an <a href="#enquiry">Enquiry</a> to order.</li>
+        </ol>
+      </article>
+    </section>
+  
+</section>
+
+<section class="page" id="page-categories">
+    <section class="container">
+      <h1>Handicraft Categories</h1>
+      <p>Search by craft, material or region.</p>
+      <form class="search-bar" role="search" onsubmit="return false">
+        <label for="catSearch" class="sr">Search categories</label>
+        <input type="search" id="catSearch" placeholder="Try &quot;brass&quot; or &quot;Bastar&quot;...">
+        <span id="catCount" aria-live="polite"></span>
+      </form>
+      <div class="grid" id="catGrid">
+        <article class="card cat" id="dhokra" data-name="dhokra metal casting brass / bell metal bastar"><span class="emoji" aria-hidden="true">🔔</span><h3>Dhokra Metal Casting</h3><p>Lost-wax brass casting of figurines, lamps and tribal motifs.</p><p><strong>Region:</strong> Bastar</p></article>
+        <article class="card cat" id="wrought" data-name="wrought iron craft iron bastar"><span class="emoji" aria-hidden="true">⚒️</span><h3>Wrought Iron Craft</h3><p>Hand-forged iron animals, lamps and wall art by Bastar blacksmiths.</p><p><strong>Region:</strong> Bastar</p></article>
+        <article class="card cat" id="kosa" data-name="kosa silk weaving tussar silk champa"><span class="emoji" aria-hidden="true">🧵</span><h3>Kosa Silk Weaving</h3><p>Naturally lustrous tussar silk sarees and fabrics.</p><p><strong>Region:</strong> Champa</p></article>
+        <article class="card cat" id="bamboo" data-name="bamboo craft bamboo surguja"><span class="emoji" aria-hidden="true">🎋</span><h3>Bamboo Craft</h3><p>Baskets, furniture and decor woven from local bamboo.</p><p><strong>Region:</strong> Surguja</p></article>
+        <article class="card cat" id="terracotta" data-name="terracotta pottery clay kondagaon"><span class="emoji" aria-hidden="true">🏺</span><h3>Terracotta Pottery</h3><p>Sun-baked clay horses, pots and decorative tiles.</p><p><strong>Region:</strong> Kondagaon</p></article>
+        <article class="card cat" id="wood" data-name="wood carving sal / teak wood bastar"><span class="emoji" aria-hidden="true">🪵</span><h3>Wood Carving</h3><p>Intricately carved doors, masks and totems.</p><p><strong>Region:</strong> Bastar</p></article>
+        <article class="card cat" id="gond" data-name="gond painting acrylic / natural colours mandla"><span class="emoji" aria-hidden="true">🎨</span><h3>Gond Painting</h3><p>Vibrant folk paintings with dots and line patterns.</p><p><strong>Region:</strong> Mandla</p></article>
+        <article class="card cat" id="tribal" data-name="tribal jewellery silver / beads dantewada"><span class="emoji" aria-hidden="true">📿</span><h3>Tribal Jewellery</h3><p>Beaded, silver and cowrie-shell ornaments.</p><p><strong>Region:</strong> Dantewada</p></article>
+      </div>
+      <p id="noCat" class="notice" hidden>No categories match your search.</p>
+    </section>
+
+    <section class="container">
+      <h2>Materials &amp; Regions at a Glance</h2>
+      <div class="table-wrap">
+      <table>
+        <caption>Craft materials and regions</caption>
+        <thead><tr><th scope="col">Craft</th><th scope="col">Material</th><th scope="col">Region</th></tr></thead>
+        <tbody>
+          <tr><td>Dhokra Metal Casting</td><td>Brass / Bell metal</td><td>Bastar</td></tr>
+          <tr><td>Wrought Iron Craft</td><td>Iron</td><td>Bastar</td></tr>
+          <tr><td>Kosa Silk Weaving</td><td>Tussar silk</td><td>Champa</td></tr>
+          <tr><td>Bamboo Craft</td><td>Bamboo</td><td>Surguja</td></tr>
+          <tr><td>Terracotta Pottery</td><td>Clay</td><td>Kondagaon</td></tr>
+          <tr><td>Wood Carving</td><td>Sal / Teak wood</td><td>Bastar</td></tr>
+          <tr><td>Gond Painting</td><td>Acrylic / Natural colours</td><td>Mandla</td></tr>
+          <tr><td>Tribal Jewellery</td><td>Silver / Beads</td><td>Dantewada</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="3">Total categories: 8</td></tr></tfoot>
+      </table>
+      </div>
+    </section>
+  
+</section>
+
+<section class="page" id="page-artisans">
+    <section class="container">
+      <h1>Artisan Profiles</h1>
+      <p>Data is loaded from the embedded <code>artisans.xml</code> using JavaScript and the DOM.</p>
+      <p id="xmlStatus" class="notice" role="status">Loading XML...</p>
+      <div class="toolbar">
+        <label for="craftFilter">Craft:</label>
+        <select id="craftFilter"><option value="all">All crafts</option></select>
+        <button id="sortBtn" class="btn" type="button">Sort by experience ↓</button>
+      </div>
+      <div class="grid" id="artisanGrid"></div>
+    </section>
+    <section class="container">
+      <h2>Artisan Directory</h2>
+      <div class="table-wrap">
+      <table id="artisanTable">
+        <caption>Artisan directory</caption>
+        <thead><tr><th scope="col">Name</th><th scope="col">Craft</th><th scope="col">Village</th><th scope="col">Experience (yrs)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      </div>
+    </section>
+    
+  
+</section>
+
+<section class="page" id="page-gallery">
+    <section class="container">
+      <h1>Product Gallery</h1>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="dhokra">Dhokra Metal Casting</button>
+        <button class="chip" data-filter="wrought">Wrought Iron Craft</button>
+        <button class="chip" data-filter="kosa">Kosa Silk Weaving</button>
+        <button class="chip" data-filter="bamboo">Bamboo Craft</button>
+        <button class="chip" data-filter="terracotta">Terracotta Pottery</button>
+        <button class="chip" data-filter="wood">Wood Carving</button>
+        <button class="chip" data-filter="gond">Gond Painting</button>
+        <button class="chip" data-filter="tribal">Tribal Jewellery</button>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+      <div class="modal-box">
+        <button id="mClose" class="icon-btn close" aria-label="Close">✕</button>
+        <div id="mArt" class="prod-art big"></div>
+        <h2 id="mTitle"></h2>
+        <p id="mInfo"></p>
+        <p><strong id="mPrice"></strong></p>
+        <a id="mEnquire" class="btn" href="#enquiry">Enquire about this</a>
+      </div>
+    </div>
+  
+</section>
+
+<section class="page" id="page-enquiry">
+    <section class="container narrow">
+      <h1>Product Enquiry</h1>
+      <p>Fields marked * are required.</p>
+      <form id="enqForm" novalidate>
+        <fieldset>
+          <legend>Your Details</legend>
+          <div class="field"><label for="name">Full name *</label><input id="name" name="name" type="text" autocomplete="name"><small class="err" id="e-name"></small></div>
+          <div class="field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email"><small class="err" id="e-email"></small></div>
+          <div class="field"><label for="phone">Mobile (10 digits) *</label><input id="phone" name="phone" type="tel" maxlength="10"><small class="err" id="e-phone"></small></div>
+        </fieldset>
+        <fieldset>
+          <legend>Enquiry Details</legend>
+          <div class="field"><label for="category">Craft category *</label>
+            <select id="category" name="category"><option value="">-- Select --</option>
+          <option value="Dhokra Metal Casting">Dhokra Metal Casting</option>
+          <option value="Wrought Iron Craft">Wrought Iron Craft</option>
+          <option value="Kosa Silk Weaving">Kosa Silk Weaving</option>
+          <option value="Bamboo Craft">Bamboo Craft</option>
+          <option value="Terracotta Pottery">Terracotta Pottery</option>
+          <option value="Wood Carving">Wood Carving</option>
+          <option value="Gond Painting">Gond Painting</option>
+          <option value="Tribal Jewellery">Tribal Jewellery</option>
+            </select><small class="err" id="e-category"></small></div>
+          <div class="field"><label for="qty">Quantity (1-100) *</label><input id="qty" name="qty" type="number" min="1" max="100" value="1"><small class="err" id="e-qty"></small></div>
+          <div class="field"><span class="label">Preferred contact *</span>
+            <label class="inline"><input type="radio" name="contact" value="Email"> Email</label>
+            <label class="inline"><input type="radio" name="contact" value="Phone"> Phone</label>
+            <small class="err" id="e-contact"></small></div>
+          <div class="field"><label for="message">Message * (min 20 characters)</label><textarea id="message" name="message" rows="5"></textarea>
+            <small id="counter">0 / 300</small> <small class="err" id="e-message"></small></div>
+          <div class="field"><label class="inline"><input type="checkbox" id="terms" name="terms"> I agree to be contacted about this enquiry *</label><small class="err" id="e-terms"></small></div>
+        </fieldset>
+        <p class="btn-row"><button class="btn" type="submit">Submit Enquiry</button><button class="btn btn-outline" type="reset" id="resetBtn">Reset</button></p>
+      </form>
+      <section id="result" class="notice success" hidden aria-live="polite"></section>
+    </section>
+  
+</section>
+
+<section class="page" id="page-quiz">
+    <section class="container narrow">
+      <h1>Handicraft Quiz</h1>
+      <p>Best score: <strong id="best">--</strong></p>
+      <div id="quizBox" class="quiz-box">
+        <div class="progress"><div id="bar"></div></div>
+        <p id="qNum"></p>
+        <h2 id="qText"></h2>
+        <ul id="options" class="options"></ul>
+        <p id="feedback" aria-live="polite"></p>
+        <button id="nextBtn" class="btn" disabled>Next</button>
+      </div>
+      <div id="resultBox" class="quiz-box" hidden>
+        <h2>Quiz Complete!</h2>
+        <p id="scoreText" class="big-score"></p>
+        <p id="scoreMsg"></p>
+        <button id="restartBtn" class="btn">Try Again</button>
+      </div>
+    </section>
+  
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <section><h3>Local Handicraft Showcase</h3><p>Celebrating the artisans and traditional crafts of Chhattisgarh.</p></section>
+      <section><h3>Quick Links</h3><ul><li><a href="#categories">Categories</a></li><li><a href="#artisans">Artisans</a></li><li><a href="#enquiry">Send an Enquiry</a></li></ul></section>
+      <section><h3>Contact</h3><address>Craft Bhawan, Raipur, Chhattisgarh<br><a href="mailto:info@handicraftshowcase.example">info@handicraftshowcase.example</a></address></section>
+    </div>
+    <p class="copy">&copy; <span id="year">2026</span> Local Handicraft Showcase &middot; Student Project</p>
+  </footer>
+  <button id="topBtn" class="top-btn" aria-label="Back to top" hidden>↑</button>
+
+<!-- XML data (well-formed, parsed in the browser with DOMParser) -->
+<script id="xmlData" type="application/xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<artisans>
+  <artisan id="1">
+    <name>Ramesh Netam</name>
+    <craft>Dhokra Metal Casting</craft>
+    <village>Kondagaon</village>
+    <experience>28</experience>
+    <bio>Third-generation Dhokra caster known for tribal figurines.</bio>
+    <contact>
+      <email>ramesh@craft.example</email>
+      <phone>98260101010</phone>
+    </contact>
+  </artisan>
+  <artisan id="2">
+    <name>Sukhdei Baghel</name>
+    <craft>Kosa Silk Weaving</craft>
+    <village>Champa</village>
+    <experience>22</experience>
+    <bio>Weaves handloom Kosa sarees with traditional borders.</bio>
+    <contact>
+      <email>sukhdei@craft.example</email>
+      <phone>98260202020</phone>
+    </contact>
+  </artisan>
+  <artisan id="3">
+    <name>Budhram Vishwakarma</name>
+    <craft>Wrought Iron Craft</craft>
+    <village>Jagdalpur</village>
+    <experience>30</experience>
+    <bio>Forges iron lamps and animal sculptures by hand.</bio>
+    <contact>
+      <email>budhram@craft.example</email>
+      <phone>98260303030</phone>
+    </contact>
+  </artisan>
+  <artisan id="4">
+    <name>Phoolbasan Yadav</name>
+    <craft>Bamboo Craft</craft>
+    <village>Ambikapur</village>
+    <experience>18</experience>
+    <bio>Creates baskets and home decor from locally grown bamboo.</bio>
+    <contact>
+      <email>phoolbasan@craft.example</email>
+      <phone>98260404040</phone>
+    </contact>
+  </artisan>
+  <artisan id="5">
+    <name>Anita Markam</name>
+    <craft>Gond Painting</craft>
+    <village>Raipur</village>
+    <experience>12</experience>
+    <bio>Paints Gond folk stories with fine dot patterns.</bio>
+    <contact>
+      <email>anita@craft.example</email>
+      <phone>98260505050</phone>
+    </contact>
+  </artisan>
+  <artisan id="6">
+    <name>Lakhmu Kashyap</name>
+    <craft>Terracotta Pottery</craft>
+    <village>Narayanpur</village>
+    <experience>25</experience>
+    <bio>Shapes terracotta horses and ritual pots on the wheel.</bio>
+    <contact>
+      <email>lakhmu@craft.example</email>
+      <phone>98260606060</phone>
+    </contact>
+  </artisan>
+</artisans>
+</script>
+
+<script>
+
+// ===== main.js =====
+// Shared features: dark-mode toggle (saved), mobile menu, back-to-top, year
+document.addEventListener('DOMContentLoaded', () => {
+  const body = document.body, themeBtn = document.getElementById('themeBtn');
+  const apply = d => { body.classList.toggle('dark', d); themeBtn.textContent = d ? '☀️' : '🌙'; };
+  try { apply(localStorage.getItem('theme') === 'dark'); } catch (e) { apply(false); }
+  themeBtn.addEventListener('click', () => {
+    const d = !body.classList.contains('dark'); apply(d);
+    try { localStorage.setItem('theme', d ? 'dark' : 'light'); } catch (e) {}
+  });
+  const menuBtn = document.getElementById('menuBtn'), nav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  const top = document.getElementById('topBtn');
+  window.addEventListener('scroll', () => { top.hidden = window.scrollY < 300; });
+  top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+});
+
+// ===== home.js =====
+// Home: animated counters + random craft fact
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = +el.dataset.count; let n = 0;
+    const step = Math.max(1, Math.ceil(target / 60));
+    const t = setInterval(() => { n = Math.min(n + step, target); el.textContent = n; if (n >= target) clearInterval(t); }, 25);
+  });
+  const facts = [
+    'Dhokra casting uses the lost-wax technique, over 4,000 years old.',
+    'Bastar wrought iron art is hand-forged without any machines.',
+    'Kosa silk from Champa is prized for its natural golden sheen.',
+    'Bamboo crafts in Surguja are woven by entire village families.',
+    'Gond paintings tell stories using dots, lines and bright colours.',
+    'Terracotta horses are offered to deities in many tribal villages.'
+  ];
+  const text = document.getElementById('factText');
+  document.getElementById('factBtn').addEventListener('click', () => {
+    text.textContent = facts[Math.floor(Math.random() * facts.length)];
+  });
+});
+
+// ===== categories.js =====
+// Live search filter for category cards (DOM manipulation)
+document.addEventListener('DOMContentLoaded', () => {
+  const input = document.getElementById('catSearch'), cards = [...document.querySelectorAll('.cat')];
+  const count = document.getElementById('catCount'), none = document.getElementById('noCat');
+  function filter() {
+    const q = input.value.trim().toLowerCase(); let shown = 0;
+    cards.forEach(c => { const m = c.dataset.name.includes(q); c.hidden = !m; if (m) shown++; });
+    count.textContent = shown + ' of ' + cards.length + ' shown';
+    none.hidden = shown !== 0;
+  }
+  input.addEventListener('input', filter); filter();
+});
+
+// ===== artisans.js =====
+// Load artisans.xml, check it is well-formed, then build the page with the DOM
+document.addEventListener('DOMContentLoaded', async () => {
+  const status = document.getElementById('xmlStatus'), grid = document.getElementById('artisanGrid');
+  const tbody = document.querySelector('#artisanTable tbody'), sel = document.getElementById('craftFilter');
+  const sortBtn = document.getElementById('sortBtn');
+  let xmlText, source;
+  xmlText = document.getElementById('xmlData').textContent.trim(); source = 'embedded artisans.xml';
+  const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+  if (doc.querySelector('parsererror')) {
+    status.textContent = '❌ XML is NOT well-formed: ' + doc.querySelector('parsererror').textContent.slice(0, 120);
+    status.className = 'notice error'; return;
+  }
+  const get = (n, t) => n.getElementsByTagName(t)[0].textContent;
+  let list = [...doc.getElementsByTagName('artisan')].map(a => ({
+    id: a.getAttribute('id'), name: get(a, 'name'), craft: get(a, 'craft'), village: get(a, 'village'),
+    exp: +get(a, 'experience'), bio: get(a, 'bio'), email: get(a, 'email'), phone: get(a, 'phone')
+  }));
+  status.textContent = '✅ XML is well-formed. Loaded ' + list.length + ' artisans from ' + source + '.';
+  status.className = 'notice success';
+  [...new Set(list.map(a => a.craft))].forEach(c => sel.add(new Option(c, c)));
+  let desc = true;
+  function el(tag, text, cls) { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; }
+  function render() {
+    grid.innerHTML = ''; tbody.innerHTML = '';
+    list.filter(a => sel.value === 'all' || a.craft === sel.value).forEach(a => {
+      const c = el('article', '', 'card');
+      c.append(el('span', '🧑‍🎨', 'emoji'), el('h3', a.name), el('p', a.craft + ' · ' + a.village),
+        el('p', a.exp + ' years of experience'), el('p', a.bio), el('p', '✉ ' + a.email));
+      grid.append(c);
+      const tr = document.createElement('tr');
+      [a.name, a.craft, a.village, a.exp].forEach(v => tr.append(el('td', v)));
+      tbody.append(tr);
+    });
+  }
+  sel.addEventListener('change', render);
+  sortBtn.addEventListener('click', () => {
+    list.sort((a, b) => desc ? b.exp - a.exp : a.exp - b.exp);
+    sortBtn.textContent = 'Sort by experience ' + (desc ? '↑' : '↓'); desc = !desc; render();
+  });
+  render();
+});
+
+// ===== gallery.js =====
+// Gallery: build cards from data, category filter, modal preview
+const PRODUCTS = [
+  ['Dhokra Dancing Tribal Couple','dhokra','🔔',1800,'Ramesh Netam','#d9a441'],
+  ['Brass Dhokra Elephant','dhokra','🐘',2400,'Ramesh Netam','#c98b2b'],
+  ['Iron Deer Wall Art','wrought','🦌',1500,'Budhram Vishwakarma','#6b7280'],
+  ['Wrought Iron Lamp','wrought','🏮',2100,'Budhram Vishwakarma','#4b5563'],
+  ['Kosa Silk Saree','kosa','🧵',6500,'Sukhdei Baghel','#e9c46a'],
+  ['Kosa Silk Stole','kosa','🧣',1900,'Sukhdei Baghel','#f4a261'],
+  ['Bamboo Storage Basket','bamboo','🧺',650,'Phoolbasan Yadav','#a3b18a'],
+  ['Bamboo Table Lamp','bamboo','💡',950,'Phoolbasan Yadav','#b7c9a0'],
+  ['Terracotta Horse','terracotta','🐎',800,'Lakhmu Kashyap','#d97b4a'],
+  ['Clay Water Pot','terracotta','🏺',450,'Lakhmu Kashyap','#c4673a'],
+  ['Carved Sal Wood Mask','wood','🎭',3200,'Local Carvers Group','#8d6e63'],
+  ['Gond Tree of Life Painting','gond','🌳',2700,'Anita Markam','#f28482']
+];
+const fmt = n => '₹' + n.toLocaleString('en-IN');
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('productGrid'), chips = document.getElementById('chips');
+  const modal = document.getElementById('modal');
+  function render(filter) {
+    grid.innerHTML = '';
+    PRODUCTS.filter(p => filter === 'all' || p[1] === filter).forEach((p, i) => {
+      const card = document.createElement('article'); card.className = 'card product'; card.tabIndex = 0;
+      card.innerHTML = '<div class="prod-art" style="background:' + p[5] + '33">' + p[2] + '</div><h3></h3><p></p><strong></strong>';
+      card.querySelector('h3').textContent = p[0]; card.querySelector('p').textContent = 'By ' + p[4];
+      card.querySelector('strong').textContent = fmt(p[3]);
+      const open = () => show(p); card.addEventListener('click', open);
+      card.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+      grid.append(card);
+    });
+    if (!grid.children.length) grid.innerHTML = '<p class="notice">No products in this category yet.</p>';
+  }
+  function show(p) {
+    const art = document.getElementById('mArt'); art.textContent = p[2]; art.style.background = p[5] + '33';
+    document.getElementById('mTitle').textContent = p[0];
+    document.getElementById('mInfo').textContent = 'Handmade by ' + p[4] + '. Category: ' + p[1] + '.';
+    document.getElementById('mPrice').textContent = fmt(p[3]);
+    modal.hidden = false;
+  }
+  chips.addEventListener('click', e => {
+    if (!e.target.matches('.chip')) return;
+    chips.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    e.target.classList.add('active'); render(e.target.dataset.filter);
+  });
+  document.getElementById('mClose').addEventListener('click', () => modal.hidden = true);
+  modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.hidden = true; });
+  render('all');
+});
+
+// ===== enquiry.js =====
+// Enquiry form: validation, live character counter, dynamic result
+document.addEventListener('DOMContentLoaded', () => {
+  const f = document.getElementById('enqForm'), msg = document.getElementById('message');
+  const counter = document.getElementById('counter'), result = document.getElementById('result');
+  const MAX = 300; msg.maxLength = MAX;
+  msg.addEventListener('input', () => { counter.textContent = msg.value.length + ' / ' + MAX; });
+
+  const rules = {
+    name: v => /^[A-Za-z][A-Za-z .'-]{2,}$/.test(v.trim()) || 'Enter a valid name (min 3 letters).',
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Enter a valid email address.',
+    phone: v => /^[6-9]\d{9}$/.test(v) || 'Enter a 10-digit mobile number starting with 6-9.',
+    category: v => v !== '' || 'Please select a category.',
+    qty: v => (v !== '' && +v >= 1 && +v <= 100 && Number.isInteger(+v)) || 'Quantity must be a whole number from 1 to 100.',
+    message: v => v.trim().length >= 20 || 'Message must be at least 20 characters.'
+  };
+  function setErr(id, text) {
+    document.getElementById('e-' + id).textContent = text || '';
+    const inp = document.getElementById(id);
+    if (inp) { inp.classList.toggle('invalid', !!text); inp.classList.toggle('valid', !text); }
+  }
+  function check(id) { const r = rules[id](f.elements[id].value); setErr(id, r === true ? '' : r); return r === true; }
+  Object.keys(rules).forEach(id => f.elements[id].addEventListener('blur', () => check(id)));
+
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = Object.keys(rules).map(check).every(Boolean);
+    const contact = f.elements.contact.value;
+    setErr('contact', contact ? '' : 'Choose a contact preference.'); ok = ok && !!contact;
+    const terms = f.elements.terms.checked;
+    setErr('terms', terms ? '' : 'You must agree to continue.'); ok = ok && terms;
+    if (!ok) { result.hidden = true; const first = f.querySelector('.invalid'); if (first) first.focus(); return; }
+    const d = new Date().toLocaleString();
+    result.innerHTML = '<h2>Thank you, <span id="rn"></span>!</h2><p>Your enquiry has been recorded on ' + d + '.</p>' +
+      '<ul><li>Category: <b id="rc"></b></li><li>Quantity: <b id="rq"></b></li><li>Contact via: <b id="rm"></b></li></ul>';
+    result.querySelector('#rn').textContent = f.elements.name.value.trim();
+    result.querySelector('#rc').textContent = f.elements.category.value;
+    result.querySelector('#rq').textContent = f.elements.qty.value;
+    result.querySelector('#rm').textContent = contact;
+    result.hidden = false; result.scrollIntoView({ behavior: 'smooth' });
+    f.reset(); counter.textContent = '0 / ' + MAX;
+    f.querySelectorAll('.valid').forEach(i => i.classList.remove('valid'));
+  });
+  f.addEventListener('reset', () => {
+    f.querySelectorAll('.err').forEach(s => s.textContent = '');
+    f.querySelectorAll('input,select,textarea').forEach(i => i.classList.remove('valid', 'invalid'));
+    counter.textContent = '0 / ' + MAX; result.hidden = true;
+  });
+  // prefill category from gallery link if provided (?cat=...)
+  const q = new URLSearchParams(location.search).get('cat'); if (q) f.elements.category.value = q;
+});
+
+// ===== quiz.js =====
+// Handicraft quiz: 8 questions, scoring, progress, best score saved
+const QUIZ = [
+  ['Which technique is used in Dhokra metal casting?', ['Sand casting','Lost-wax casting','Die casting','Forging'], 1],
+  ['Kosa silk is a type of which silk?', ['Mulberry','Eri','Tussar','Muga'], 2],
+  ['Which region of Chhattisgarh is famous for wrought iron craft?', ['Bastar','Bilaspur','Durg','Korba'], 0],
+  ['Gond paintings are mainly known for…', ['Smooth gradients','Dots and line patterns','Oil portraits','Marble inlay'], 1],
+  ['Terracotta literally means…', ['Baked earth','Red stone','Fired metal','Clay water'], 0],
+  ['Which material is used in bamboo craft?', ['Jute','Cane and bamboo strips','Wool','Silver'], 1],
+  ['Champa town is well known for which craft?', ['Pottery','Kosa weaving','Wood carving','Painting'], 1],
+  ['Why should we buy handmade crafts?', ['They support artisans and heritage','They are always cheaper','They are machine-made','None of these'], 0]
+];
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id);
+  let i = 0, score = 0, answered = false;
+  const best = () => { try { return localStorage.getItem('bestScore'); } catch (e) { return null; } };
+  const showBest = () => { const b = best(); $('best').textContent = b === null ? '--' : b + ' / ' + QUIZ.length; };
+  function load() {
+    const [q, opts] = QUIZ[i]; answered = false;
+    $('qNum').textContent = 'Question ' + (i + 1) + ' of ' + QUIZ.length;
+    $('qText').textContent = q; $('feedback').textContent = ''; $('nextBtn').disabled = true;
+    $('nextBtn').textContent = i === QUIZ.length - 1 ? 'Finish' : 'Next';
+    $('bar').style.width = (i / QUIZ.length * 100) + '%';
+    $('options').innerHTML = '';
+    opts.forEach((o, k) => {
+      const li = document.createElement('li'); li.textContent = o; li.tabIndex = 0;
+      li.addEventListener('click', () => pick(li, k));
+      li.addEventListener('keydown', e => { if (e.key === 'Enter') pick(li, k); });
+      $('options').append(li);
+    });
+  }
+  function pick(li, k) {
+    if (answered) return; answered = true;
+    const right = QUIZ[i][2], lis = $('options').children;
+    [...lis].forEach(x => x.classList.add('locked'));
+    if (k === right) { score++; li.classList.add('correct'); $('feedback').textContent = '✅ Correct!'; }
+    else { li.classList.add('wrong'); lis[right].classList.add('correct'); $('feedback').textContent = '❌ Not quite.'; }
+    $('nextBtn').disabled = false;
+  }
+  function finish() {
+    $('quizBox').hidden = true; $('resultBox').hidden = false;
+    $('scoreText').textContent = score + ' / ' + QUIZ.length;
+    const p = score / QUIZ.length;
+    $('scoreMsg').textContent = p === 1 ? '🏆 Perfect! You are a craft expert!' : p >= .6 ? '👏 Well done! You know your crafts.' : '📚 Keep exploring our categories and try again!';
+    try { if (best() === null || score > +best()) localStorage.setItem('bestScore', score); } catch (e) {}
+    showBest();
+  }
+  $('nextBtn').addEventListener('click', () => { if (i < QUIZ.length - 1) { i++; load(); } else finish(); });
+  $('restartBtn').addEventListener('click', () => { i = 0; score = 0; $('resultBox').hidden = true; $('quizBox').hidden = false; load(); });
+  showBest(); load();
+});
+
+
+// ===== router: show one "page" at a time =====
+function route(){
+  let id=(location.hash||'#home').slice(1); if(!document.getElementById('page-'+id)) id='home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+id));
+  document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('active',a.dataset.page===id);});
+  document.getElementById('mainNav').classList.remove('open'); window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route); document.addEventListener('DOMContentLoaded',route);
+
+</script>
+</body>
+</html>
